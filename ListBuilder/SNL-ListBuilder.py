@@ -85,7 +85,7 @@ def process_iso(folder, game_path, create_vmc, backing_device, file_system, path
 
 print("\nThis program will create the list of installed PS2 games for use with SimpleNeutrinoLoader.\n")
 print("Please type and enter what stoarage device you are using:")
-print("HDD, ILINK, MMCE, MX4, or USB")
+print("HDD, USB, MX4, UDPBD, UDPFS, ILINK, MMCE, SMB, or NFS")
 
 backing_device = ""
 file_system = ""
@@ -95,21 +95,30 @@ read_line = input().upper()
 if "HDD" in read_line:
     list_type = "HDD"
     path_prefix = "ata:"
-elif "ILINK" in read_line:
-    list_type = "ILINK"
-    path_prefix = "ilink:"
-elif "MMCE" in read_line:
-    list_type = "MMCE"
-    path_prefix = "mmce:"
+elif "USB" in read_line:
+    list_type = "USB"
+    path_prefix = "usb:"
 elif "MX4" in read_line:
     list_type = "MX4"
     path_prefix = "mx4sio:"
 elif "UDPBD" in read_line:
     list_type = "UDPBD"
     path_prefix = "udpbd:"
-elif "USB" in read_line:
-    list_type = "USB"
-    path_prefix = "usb:"
+elif "UDPFS" in read_line:
+    list_type = "UDPFS"
+    path_prefix = "udpfs:"
+elif "ILINK" in read_line:
+    list_type = "ILINK"
+    path_prefix = "ilink:"
+elif "MMCE" in read_line:
+    list_type = "MMCE"
+    path_prefix = "mmce:"
+elif "SMB" in read_line:
+    list_type = "SMB"
+    path_prefix = "smb:"
+elif "NFS" in read_line:
+    list_type = "NFS"
+    path_prefix = "nfs:"
 else:
     print("Unable to determine list type.")
     print("Press Enter to Exit:")

@@ -37,23 +37,25 @@ NeutrinoArgs = ""
 ShowNeutrinoArgs = false
 ScreenSaver = false
 IdleCounter = 0
+FrameCounter = 0
 WaitSleep = 0
 ScreenSaverX = 50
 ScreenSaverY = 50
 VelX = 3
 VelY = 2
 DrawOffset = 0
+PrevYPos = 640
 
 LoadList()
 
 while true do
 	Screen.clear(BackgroundColor)
-	DrawSine()
+	DrawSine(220, 0.2, 360, 1)
 
 	if ShowNeutrinoArgs then
 		Font.ftPrint(SmallFont, 20, 15, 0, 0, 0, NeutrinoArgs, HighlightColor)
 	else
-		Font.ftPrint(SmallFont, 402, 15, 0, 0, 0, "Simple Neutrino Loader v1.1.1.1", FontColor)
+		Font.ftPrint(SmallFont, 402, 15, 0, 0, 0, "Simple Neutrino Loader v1.1.1.2", FontColor)
 	end
 	ReadInput()
 
@@ -65,5 +67,6 @@ while true do
 	-- Font.ftPrint(SmallFont, 20, 15, 0, 0, 0, Screen.getFPS(80).." FPS", FontColor)
 	Screen.flip()
 	Screen.waitVblankStart()
+	FrameCounter = FrameCounter + 1
 end
 

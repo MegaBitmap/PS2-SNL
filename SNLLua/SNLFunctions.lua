@@ -50,7 +50,7 @@ function Scroll(i, waitDebounce)
 	end
 end
 
-function StartGame(gameIndex)
+function StartGame(gameIndex, fastFlag)
 	if gameIndex == TotalGames then
 		LaunchELF()
 	end
@@ -62,7 +62,11 @@ function StartGame(gameIndex)
 		end
 		columnIndex = columnIndex + 1
 	end
-	System.loadELF(System.currentDirectory().."/neutrino.elf", 0, table.unpack(neutrinoArgs))
+	if fastFlag then
+		System.loadELF(System.currentDirectory().."/neutrino.elf", 0, table.unpack(neutrinoArgs), "-gc=0")		
+	else
+		System.loadELF(System.currentDirectory().."/neutrino.elf", 0, table.unpack(neutrinoArgs))
+	end
 end
 
 function PrintGameArgs(gameIndex)
@@ -87,7 +91,9 @@ function ReadInput()
 	local waitDebounce = Debounce(pad)
 
 	if Pads.check(pad, PAD_CROSS) or Pads.check(pad, PAD_CIRCLE) or Pads.check(pad, PAD_START) then
-		StartGame(ScrollIndex + SelectedIndex)
+		StartGame(ScrollIndex + SelectedIndex, false)
+	elseif Pads.check(pad, PAD_R1) then
+		StartGame(ScrollIndex + SelectedIndex, true)
 
 	elseif Pads.check(pad, PAD_SQUARE) or Pads.check(pad, PAD_TRIANGLE) then
 		PrintGameArgs(ScrollIndex + SelectedIndex)
@@ -131,7 +137,7 @@ end
 function LoadList()
 	TotalGames = 0
 	GameList = {}
-	ListTypes = {"HDD", "HDL", "ILINK", "MMCE", "MX4", "UDPBD", "USB"}
+	ListTypes = {"HDD", "HDL", "USB", "MX4", "UDPBD", "UDPFS", "ILINK", "MMCE", "SMB", "NFS"}
 	for i = 1, #ListTypes do
 		local file = io.open(ListTypes[i].."List.txt")
 		if file then
@@ -175,7 +181,7 @@ function DrawList()
 	for item = 1, NumCurrentList do
 		local name, id = GameInfo(item + ScrollIndex)
 		if SelectedIndex == item then
-			if IdleCounter % 90 > 45 then
+			if FrameCounter % 90 > 45 then
 				Font.ftPrint(SelectFont, 35, item * 20 + ListSpacing + 3, 0, 0, 0, "→ "..name, HighlightColor)
 				Font.ftPrint(MainFont, 480, item * 20 + ListSpacing, 0, 0, 0, id.." ←", HighlightColor)	
 			else
@@ -224,15 +230,17 @@ function DrawScreenSaver()
 	Screen.waitVblankStart()
 end
 
-function DrawSine()
-	DrawOffset = DrawOffset + 1
-	if DrawOffset > 942 then
+function DrawSine(height, amplitude, maxDrawOffset, speed)
+	DrawOffset = DrawOffset + speed
+	if DrawOffset > maxDrawOffset then
 		DrawOffset = 0
 	end
-	for i = 0, 640, 2 do
+	for i = 0, 640, 8 do
 		local xPos = (640 - i)
-		local yPos = math.sin((i + DrawOffset) / 150) * (i - 320) / 4 + 160
-		Graphics.drawQuad(xPos, yPos, xPos, yPos + 368, xPos + 2, yPos, xPos + 2, yPos + 368, SineColor1, SineColor2, SineColor1, SineColor2)
+		local yPos = math.sin((i + DrawOffset + 300) / (maxDrawOffset / 6.3)) * (i - 900) * amplitude + height
+		Graphics.drawQuad(xPos, yPos, xPos, 448, xPos + 8, PrevYPos, xPos + 8, 448, SineColor1, SineColor2, SineColor1, SineColor2)
+		Graphics.drawQuad(xPos, yPos, xPos, yPos - 4, xPos + 8, PrevYPos, xPos + 8, PrevYPos - 4, SineColor1, BackgroundColor, SineColor1, BackgroundColor)
+		PrevYPos = yPos
 	end
 end
 

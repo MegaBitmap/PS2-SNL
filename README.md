@@ -3,7 +3,7 @@
 # Simple Neutrino Loader (SNL)
 
 This is a PlayStation2 game loader that runs on the [Enceladus](https://github.com/DanielSant0s/Enceladus) Lua environment.  
-SNL is a highly customizable interface that runs [neutrino](https://github.com/rickgaiser/neutrino).  
+SNL is a highly customizable interface that runs [neutrino](https://github.com/ps2max32/neutrino).  
 To use this software you will need a ps2 capable of running homebrew, such as FreeMCBoot or PS2BBL.  
 The full-install size (SNL, Enceladus, and all device drivers) is less than 1.4MB and can be installed on a memory card.  
 The Lua interface code totals to around 300 lines which makes mods easy.  
@@ -14,6 +14,7 @@ LaunchELF's text editor paired with a USB keyboard allows changes to be made fro
 Hold ↑UP or forward on the left analog stick to scroll up.  
 Hold ↓DOWN or backwards on the left analog stick to scroll down.  
 Press ❎CROSS, ⏺CIRCLE, or START to play the selected game.  
+Press R1 to play the selected game with Fast Reads enabled.  
 Press ⏹SQUARE or 🔼TRIANGLE to show what settings neutrino.elf will be passed.  
 Hold SELECT to exit to browser.  
 
@@ -23,12 +24,12 @@ Hold SELECT to exit to browser.
 The UDPBDG or SNL-CLI application can be used to automatically install Enceladus, SNL, and drivers for UDPBD/UDPFS gameplay.  
 
 To save 210KB of space UDPBDG/SNL-CLI only includes drivers for UDPBD and UDPFS.  
-For HDD, UDPBD-HDD, HDL, ILINK, MMCE, MX4, or USB use the SNL-Full release.  
+For HDD, HDL, USB, MX4, ILINK, UDPBD-HDD, UDPFS-HDD, MMCE, SMB2, or NFS use the SNL-Full release.  
 
 Download SNL-UDPBD from [here](https://github.com/MegaBitmap/PS2-SNL/releases).  
 Extract the UDPBDG folder to the Desktop or Documents.  
 It is a portable app, do NOT use Program Files or any other system related folder.  
-If using udpfs or udpfs_bd mode, [Python](https://www.python.org/) 3.14 needs to be installed.  
+If using udpfs or udpfs_bd mode, [Python](https://www.python.org/) 3.12-3.15 needs to be installed.  
 **DIRECT Connection** - Plug in the ethernet cable as shown: ↓  
 ![ps2-slim-connected-to-laptop](readmeImages/ps2-slim-connected-to-laptop.jpg)  
 For a **DIRECT** connection set a manual IPv4 address and subnet mask.  
@@ -161,7 +162,7 @@ sudo mount /dev/nvme0n1p6 /mnt/ps2/ -o uid=$USER
 ```
 
 
-## HDD, HDL, ILINK, MMCE, MX4, or USB Setup:
+## HDD, HDL, USB, MX4, ILINK, MMCE, SMB2, or NFS Setup:
 
 Download the latest release of SimpleNeutrinoLoader (SNL-Full) from [here](https://github.com/MegaBitmap/PS2-SNL/releases).  
 Extract then copy the Enceladus and SimpleNeutrinoLoader folders onto a PS2 memory card with LaunchELF.  
@@ -217,9 +218,12 @@ Here is a list of all neutrino arguments:
                 - udpfs     (file system)
                 - ilink     (block device)
                 - mmce      (file system)
-                  The following two require a hdd connected to a real sony network hdd adapter:
+                - smb       (file system, read-only)
+                - nfs       (file system, read-only)
+                  The following require a hdd connected to a real sony network hdd adapter:
                 - ata-net   (games are loaded from hdd but with in game Online/LAN networking support)
                 - udpbd-hdd (games are loaded from udpbd but with in game hdd support)
+                - udpfs-hdd (games are loaded from udpfs but with in game hdd support)
 
 -bsdfs=<driver>   Backing store filesystem drivers used for block device, supported are:
                 - exfat (default)
@@ -311,7 +315,7 @@ PS2Dev Team - ps2client
 https://github.com/ps2dev/ps2client  
 
 Rick Gaiser - neutrino  
-https://github.com/rickgaiser/neutrino  
+https://github.com/ps2max32/neutrino  
 
 sync-on-luma - XEB+ neutrino Launcher Plugin  
 https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin  

@@ -1,5 +1,5 @@
 # Name of loaded config, to show to user
-name = "UDPFS driver"
+name = "NFS driver"
 
 # Drivers this driver depends on (config file must exist)
 depends = ["i_dev9_hidden"]
@@ -19,8 +19,10 @@ file = "ministack.irx"
 args = ["ip=192.168.1.10"]
 env = ["LE", "EE"]
 [[module]]
-file = "udpfs_ioman.irx"
+file = "nfs_ioman.irx"
+args = ["ip=192.168.1.10", "mask=255.255.255.0", "gw=192.168.1.1", "srv=192.168.1.2", "export=/srv/ps2"]
 env = ["LE"]
 [[module]]
-file = "udpfs_fhi.irx"
+file = "nfs_fhi.irx"
+args = ["ip=192.168.1.10", "mask=255.255.255.0", "gw=192.168.1.1", "srv=192.168.1.2", "export=/srv/ps2"]
 env = ["EE"]

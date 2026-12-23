@@ -44,11 +44,4 @@ Copy-Item -Path "..\includeManualInstall\*" -Destination $ReleaseFolder -Recurse
 Copy-Item -Path "..\SNLLua\*" -Destination "$ReleaseFolder\SimpleNeutrinoLoader" -Recurse -Force
 Copy-Item -Path "..\ListBuilder" -Destination $ReleaseFolder -Recurse -Force
 
-Copy-Item -Path "..\README.md" -Destination "$ReleaseFolder\README.txt" -Force
-Copy-Item -Path "..\LICENSE.txt" -Destination $ReleaseFolder -Force
-Copy-Item -Path "..\neutrino-LICENSE.txt" -Destination $ReleaseFolder -Force
-
-Compress-Archive -Path "$ReleaseFolder\*" -DestinationPath ".\SNL-Full-$ReleaseVersion.zip" -Force
-
-Remove-Item -Path $ReleaseFolder -Recurse
 

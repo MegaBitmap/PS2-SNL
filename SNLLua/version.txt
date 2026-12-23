@@ -2,4 +2,4 @@ SimpleNeutrinoLoader:
 v1.1.1.2
 
 neutrino:
-v1.8.0-47-g06188cc
+v1.9.0-beta5

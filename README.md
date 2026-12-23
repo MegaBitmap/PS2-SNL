@@ -5,7 +5,7 @@
 This is a PlayStation2 game loader that runs on the [Enceladus](https://github.com/DanielSant0s/Enceladus) Lua environment.  
 SNL is a highly customizable interface that runs [neutrino](https://github.com/ps2max32/neutrino).  
 To use this software you will need a ps2 capable of running homebrew, such as FreeMCBoot or PS2BBL.  
-The full-install size (SNL, Enceladus, and all device drivers) is less than 1.4MB and can be installed on a memory card.  
+The install size (SNL, Enceladus, and all device drivers) is less than 1.5MB and can be installed on a memory card.  
 The Lua interface code totals to around 300 lines which makes mods easy.  
 LaunchELF's text editor paired with a USB keyboard allows changes to be made from the PS2 itself.  
 
@@ -21,12 +21,9 @@ Hold SELECT to exit to browser.
 
 ## UDPBD/UDPFS Setup:
 
-The UDPBDG or SNL-CLI application can be used to automatically install Enceladus, SNL, and drivers for UDPBD/UDPFS gameplay.  
+The UDPBDG or SNL-CLI application can be used to automatically install Enceladus and SNL.  
 
-To save 210KB of space UDPBDG/SNL-CLI only includes drivers for UDPBD and UDPFS.  
-For HDD, HDL, USB, MX4, ILINK, UDPBD-HDD, UDPFS-HDD, MMCE, SMB2, or NFS use the SNL-Full release.  
-
-Download SNL-UDPBD from [here](https://github.com/MegaBitmap/PS2-SNL/releases).  
+Download SimpleNeutrinoLoader from [here](https://github.com/MegaBitmap/PS2-SNL/releases).  
 Extract the UDPBDG folder to the Desktop or Documents.  
 It is a portable app, do NOT use Program Files or any other system related folder.  
 If using udpfs or udpfs_bd mode, [Python](https://www.python.org/) 3.12-3.15 needs to be installed.  
@@ -164,7 +161,7 @@ sudo mount /dev/nvme0n1p6 /mnt/ps2/ -o uid=$USER
 
 ## HDD, HDL, USB, MX4, ILINK, MMCE, SMB2, or NFS Setup:
 
-Download the latest release of SimpleNeutrinoLoader (SNL-Full) from [here](https://github.com/MegaBitmap/PS2-SNL/releases).  
+Download the latest release of SimpleNeutrinoLoader from [here](https://github.com/MegaBitmap/PS2-SNL/releases).  
 Extract then copy the Enceladus and SimpleNeutrinoLoader folders onto a PS2 memory card with LaunchELF.  
 If using psuInstall, copy the psu files then psuPaste onto the memory card.  
 The Enceladus and SimpleNeutrinoLoader folder should be placed in the root directory.  
@@ -191,7 +188,7 @@ LaunchELF can be accessed by holding R1 during PS2BBL startup.
 ## SNL List File Editing
 
 The following list files are checked on SNL startup:  
-HDDList.txt, HDLList.txt, ILINKList.txt, MMCEList.txt, MX4List.txt, UDPBDList.txt, and USBList.txt.  
+HDDList.txt, HDLList.txt, USBList.txt, MX4List.txt, UDPBDList.txt, UDPFSList.txt, ILINKList.txt, MMCEList.txt, SMBList.txt, NFSList.txt  
 Here is an example of the list file contents:  
 ```
 Katamari Damacy|SLUS_210.08|-bsd=udpbd|-dvd=udpbd:/DVD/Katamari Damacy.iso

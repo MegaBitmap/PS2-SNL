@@ -45,7 +45,13 @@ Get-ChildItem -File -Path "$CLIDir\*" | Move-Item -Destination $SNLCLIFolder -Fo
 Get-ChildItem -File -Path "$GUIDir\*" | Move-Item -Destination $UDPBDGFolder -Force
 
 Copy-Item -Path ".\NeededForRelease\*" -Destination $SNLCLIFolder -Recurse -Force
-Copy-Item -Path ".\NeededForRelease\InstallFiles\" -Destination $UDPBDGFolder -Recurse -Force
+
+New-Item -ItemType Directory "$SNLCLIFolder\InstallFiles"
+Copy-Item -Path ..\includeManualInstall\* -Destination "$SNLCLIFolder\InstallFiles" -Recurse -Force
+
+New-Item -ItemType Directory "$UDPBDGFolder\InstallFiles"
+Copy-Item -Path ..\includeManualInstall\* -Destination "$UDPBDGFolder\InstallFiles" -Recurse -Force
+
 Copy-Item -Path "..\udpfs_server\" -Destination $UDPBDGFolder -Recurse -Force
 
 Copy-Item -Path "..\SNLLua\*" -Destination "$SNLCLIFolder\InstallFiles\SimpleNeutrinoLoader" -Recurse -Force
@@ -55,5 +61,12 @@ Copy-Item -Path "..\README.md" -Destination "$ReleaseFolder\README.txt" -Force
 Copy-Item -Path "..\LICENSE.txt" -Destination $ReleaseFolder -Force
 Copy-Item -Path "..\neutrino-LICENSE.txt" -Destination $ReleaseFolder -Force
 
-Compress-Archive -Path "$ReleaseFolder\*" -DestinationPath ".\SNL-UDPBD-v$ReleaseVersion.zip" -Force
+
+cd ..\psuInstall
+.\Publish-Release.ps1
+cd ..\SNLSyncSource
+$PSUReleaseFolder = "..\psuInstall\release-v$ReleaseVersion"
+Copy-Item -Path "$PSUReleaseFolder\*" -Destination $ReleaseFolder -Recurse -Force
+
+Compress-Archive -Path "$ReleaseFolder\*" -DestinationPath ".\SimpleNeutrinoLoader-v$ReleaseVersion.zip" -Force
 

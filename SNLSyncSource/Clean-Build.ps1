@@ -6,6 +6,7 @@ $DelPaths = @(
 ".\UDPBDG\obj"
 ".\udpbd-vexfat"
 ".\udpbd-server"
+"..\psuInstall\release-v*"
 )
 
 foreach ($delPath in $DelPaths)
